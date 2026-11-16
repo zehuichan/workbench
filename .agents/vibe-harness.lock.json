@@ -2,9 +2,9 @@
   "lockVersion": 1,
   "kit": {
     "repository": "https://github.com/zehuichan/vibe-harness",
-    "version": "0.1.7",
-    "ref": "v0.1.7",
-    "commit": "3752f3b841ae743b35e64380f80e07cfa89c5536"
+    "version": "0.2.0",
+    "ref": "v0.2.0",
+    "commit": "488ec3871aa8a6027beb02ea5e7dddc6b2aa7475"
   },
   "variables": {
     "PROJECT_NAME": "workbench"
@@ -22,6 +22,7 @@
     "prose-standard",
     "record-browser-gif",
     "responsive-ui",
+    "self-review",
     "test-reliability",
     "trim-cot-leakage",
     "ui-ux-review",
@@ -56,7 +57,7 @@
     },
     ".agents/skills/code-review/SKILL.md": {
       "source": "skills/code-review/SKILL.md",
-      "upstream": "ca149be76e1439b15a94e82c5c4981e545ca913910bab1613368305950640d79"
+      "upstream": "b03050fd38f71698f9809c9f3b7fa5584ffb55eb3a1a200c91eeb858299ee367"
     },
     ".agents/skills/docs-standard/references/page-structure.md": {
       "source": "skills/docs-standard/references/page-structure.md",
@@ -70,9 +71,13 @@
       "source": "skills/docs-standard/SKILL.md",
       "upstream": "45cff8a9b5ba317315f292be60210ed4f598954be52d52fd9f44cd81374158ad"
     },
+    ".agents/skills/error-handling/references/error-codes.md": {
+      "source": "skills/error-handling/references/error-codes.md",
+      "upstream": "6178013bd7b3c3ac1dc662b291cbb6f6d76aa2dba929a25b950cf7fbcf6ff31b"
+    },
     ".agents/skills/error-handling/SKILL.md": {
       "source": "skills/error-handling/SKILL.md",
-      "upstream": "8f5532ed5af7a3f50dd8fa01087f5c56eb36a4b3750aae8c116bfc0b54cb169e"
+      "upstream": "729dab92a0ed0bf7279f50075bbd998b40d29631d27c2a650f6ba972e2143a4a"
     },
     ".agents/skills/find-simplifications/references/patterns.md": {
       "source": "skills/find-simplifications/references/patterns.md",
@@ -92,7 +97,7 @@
     },
     ".agents/skills/pre-push-checks/SKILL.md": {
       "source": "skills/pre-push-checks/SKILL.md",
-      "upstream": "c28f082389e58a7c36323c49533ef6b58f03fdd4e2ad0913b27a042f4dc539e8"
+      "upstream": "0c01d8e62916f2d531f306a705c3575f9df15f0a9185033727ab24c5a16cee0e"
     },
     ".agents/skills/prose-standard/references/examples.md": {
       "source": "skills/prose-standard/references/examples.md",
@@ -117,6 +122,10 @@
     ".agents/skills/responsive-ui/SKILL.md": {
       "source": "skills/responsive-ui/SKILL.md",
       "upstream": "5e7027a842bb929817b741624f9064d3584ff5265a4693198d215e5a1fa6ccc7"
+    },
+    ".agents/skills/self-review/SKILL.md": {
+      "source": "skills/self-review/SKILL.md",
+      "upstream": "fb095f61c1a464b41e0db869b2f6d8e5cbe310db45aed6e05ff782c1da5b5de4"
     },
     ".agents/skills/test-reliability/references/ci-flake-diagnosis.md": {
       "source": "skills/test-reliability/references/ci-flake-diagnosis.md",
@@ -168,7 +177,7 @@
     },
     ".agents/skills/upgrade-guide/SKILL.md": {
       "source": "skills/upgrade-guide/SKILL.md",
-      "upstream": "1d2ef564b96da942d0f66a71921f61d475a5fdb853719c77154a884eba4c7161"
+      "upstream": "b991970755cff509dc9f5096ed37ed70d5f0ae0574912ce22b3d2c4f83fc9821"
     },
     ".agents/skills/vibe-harness-bootstrap/SKILL.md": {
       "source": "skills/vibe-harness-bootstrap/SKILL.md",
@@ -194,7 +203,7 @@
     },
     "AGENTS.md": {
       "source": "templates/AGENTS.md.tmpl",
-      "upstream": "90fe6c7ad9b42e561d2540770291abbfe351f2d3ef3f6942e861cbcd49aac259"
+      "upstream": "2f3c64dd9a865cbdcbec47865a9587375a95c150a11e90e1afb778b9c471a74e"
     }
   },
   "seeds": {

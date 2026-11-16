@@ -95,6 +95,7 @@ Conventional commits: `type(scope): subject`, imperative, at most 72 characters.
 Load a skill when its description matches. Do not paste the skill back into this file. vibe-harness installs most of `.agents/skills/` and records them in `.agents/vibe-harness.lock.json`; `shadcn-vue` and `git-commit` come from `skills-lock.json`. Put a workbench rule in this file or the [project profile](.agents/project-profile.md), not in an installed skill: vibe-harness upgrades replace unmodified skills and three-way merge edited ones.
 
 - [code-review](.agents/skills/code-review/SKILL.md) — before calling a non-trivial change done.
+- [self-review](.agents/skills/self-review/SKILL.md) — commits land on `main` without pull-request review; fixes the reviewed range and records findings before reporting a change complete.
 - [ui-ux-review](.agents/skills/ui-ux-review/SKILL.md) — product-visible UI.
 - [shadcn-vue](.agents/skills/shadcn-vue/SKILL.md) — adding or styling `src/ui/` primitives.
 - [find-simplifications](.agents/skills/find-simplifications/SKILL.md) — dead or speculative code.
@@ -113,7 +114,8 @@ These standing orders apply to every agent session. Project facts (commands, ena
 ### Evidence
 
 - Run the narrowest check that would fail for the regression you are preventing. Leave exhaustive coverage to CI unless the user asks or the change is genuinely repository-wide. Before pushing, follow `pre-push-checks`; report only commands you actually ran.
-- Tests describe behavior. When behavior changes on purpose, change its tests and state why in the pull request.
+- When the profile's `vcs.review-flow` is `trunk`, no pull request reviews a change. Before reporting a change complete, review it and resolve the findings as `self-review` describes, and read each pull-request step in these rules and in the skills as that skill's "Where pull-request steps go" table maps it.
+- Tests describe behavior. When behavior changes on purpose, change its tests and state why in the pull request, or in the commit message when the change has no pull request.
 - Put every mechanically checkable rule into an executed check, and prove each new or changed check rejects an invalid case. Use narrow, justified exceptions instead of disabling a rule globally.
 - A change that can move the cost of a hot path carries before-and-after measurements (`perf-evidence`).
 - When a required command fails because the agent sandbox blocks credentials, network, inter-process communication, file watching, or a nested sandbox, retry it unchanged with the narrowest escalation the host offers. Require evidence that the sandbox caused the failure; never escalate to bypass a test failure or the product's own sandbox.
@@ -135,7 +137,7 @@ These standing orders apply to every agent session. Project facts (commands, ena
 - Prefer a maintained dependency when it genuinely deletes owned code and tests.
 - Prefer symmetry for parallel values; unexplained asymmetry usually signals a missed extraction.
 - When the profile enables `surfaces.ui`, `ui-ux-review` is the design and review entry point for UI changes; load its references only as needed.
-- Failures are typed and structured, with a handling owner, containment, and a visible, actionable report (`error-handling`). An empty `catch` names the error and the reason, and its `try` holds one statement.
+- Failures are typed and structured, with a handling owner, containment, and a visible, actionable report (`error-handling`). Coded errors and expected tool failures extend the project's coded base error class. An empty `catch` names the error and the reason, and its `try` holds one statement.
 
 ### Prose
 

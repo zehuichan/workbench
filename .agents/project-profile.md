@@ -18,6 +18,7 @@ vcs:
   host: github
   default-branch: main
   pr-cli: gh
+  review-flow: trunk
 surfaces:
   ui: true
   localized-ui: false
@@ -33,6 +34,7 @@ This file holds the project facts that the vibe-harness skills read: commands, v
 
 - `commands.*`: exact shell commands run from the repository root. Use `<target>` for a test file or name, `<base>` for a base ref, and `<file>` for a path. `focused-test` runs one test file or test name; `full-test` runs the whole unit suite; `docs-check` validates documentation; `change-scope` lists changed paths against a verified base.
 - `vcs.host`: `github`, `gitlab`, or `other`. `vcs.pr-cli`: `gh`, `glab`, or `none`.
+- `vcs.review-flow`: `pull-request` when changes reach the default branch through reviewed pull or merge requests; `trunk` when commits are pushed to it directly with no review gate. `trunk` enables `self-review`.
 - `surfaces.ui`: the project ships a user-visible GUI. Enables `ui-ux-review`, `responsive-ui`, and `record-browser-gif`.
 - `surfaces.localized-ui`: user-visible copy goes through a locale mechanism; reviews reject hardcoded copy.
 - `surfaces.bilingual-docs`: documentation is maintained as paired translations that must stay aligned.
