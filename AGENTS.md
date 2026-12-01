@@ -95,6 +95,7 @@ Conventional commits: `type(scope): subject`, imperative, at most 72 characters.
 Load a skill when its description matches. Do not paste the skill back into this file. vibe-harness installs most of `.agents/skills/` and records them in `.agents/vibe-harness.lock.json`; `shadcn-vue` and `git-commit` come from `skills-lock.json`. Put a workbench rule in this file or the [project profile](.agents/project-profile.md), not in an installed skill: vibe-harness upgrades replace unmodified skills and three-way merge edited ones.
 
 - [code-review](.agents/skills/code-review/SKILL.md) — before calling a non-trivial change done.
+- [code-style](.agents/skills/code-style/SKILL.md) — writing, refactoring, or reviewing source code.
 - [self-review](.agents/skills/self-review/SKILL.md) — commits land on `main` without pull-request review; fixes the reviewed range and records findings before reporting a change complete.
 - [ui-ux-review](.agents/skills/ui-ux-review/SKILL.md) — product-visible UI.
 - [shadcn-vue](.agents/skills/shadcn-vue/SKILL.md) — adding or styling `src/ui/` primitives.
@@ -128,6 +129,7 @@ These standing orders apply to every agent session. Project facts (commands, ena
 
 ### Design
 
+- Put state and ownership into types and structure instead of relying on timing, convention, or defensive code (`code-style`).
 - Explicit beats implicit at module and package boundaries. Defaulting is an explicit resolve step owned by the implementation, never a hidden fallback inside the operation.
 - Deployment-varying choices are validated configuration, not hardcoded constants or test hooks. Protocol constants, external specifications, and security invariants stay fixed.
 - Misconfiguration fails loudly at load when it is self-contained, otherwise at the earliest point where it can be resolved. Never silently skip a missing referent.

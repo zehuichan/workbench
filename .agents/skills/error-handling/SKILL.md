@@ -17,7 +17,7 @@ Convert foreign failures where the dependency is owned. Runtime errno, SDK, prot
 
 ## Tool failures
 
-When the project runs tools for a model or another caller and records their results, the runtime keeps a machine `name` and `code` on the recorded result only when the producer supplies them: a coded error thrown by the tool body, a denial or block from a policy that attaches its own `name` and `code`, or the runtime's own cancellation and timeout results. Any other thrown value, and a denial or block without them, persist only text that retry policy, UI, and analytics cannot route on. Every expected failure reachable from a tool body therefore throws a coded error, normally the owning domain's class:
+When the project runs tools for a model or another caller and records their results, the runtime keeps a machine `name` and `code` on the recorded result only when the producer supplies them: a coded error thrown by the tool body, a denial or block from a policy that attaches its own `name` and `code`, or the runtime's own cancellation and timeout results. The runtime's cancellation result also applies to a cancellation reason or cancellation error that the tool body, or a wrapper around the tool's execution, throws after cancellation. Any other thrown value, and a denial or block without them, persist only text that retry policy, UI, and analytics cannot route on. Every expected failure reachable from a tool body therefore throws a coded error, normally the owning domain's class:
 
 - Argument constraints that the parameter schema cannot express, such as an empty string, a range, or a cross-field rule, throw the project's invalid-arguments error.
 - Missing composition or caller context, such as an absent agent, service, or open turn, throws a context-unavailable error rather than a generic failure.
@@ -33,6 +33,48 @@ Recorded `name` and `code` values persist in logs and feed analytics. When the p
 For each failure, define the handling and reporting owners, containment, and guarantees in the owning API documentation: which invariants remain valid, whether effects are absent, partial, committed, or unknown, and who is responsible for cleanup. Background work keeps these obligations.
 
 Catching limits exception propagation, not mutations. Only the owner of the affected state can establish safe continuation. Otherwise stop dependent work, discard invalid state or instances, or escalate. Logging alone is not recovery. Retries require safe repetition, cancellation, and an explicit owner; finite operations need budgets, while continuing supervision needs lifecycle ownership and observable degradation.
+
+### Empty catch clauses
+
+An empty `catch` has no statement other than `;` in its block, and it discards every failure its `try` raises. Use one only when every such failure leaves the owner's state valid and no caller could act on it, such as failing to remove a temporary file that nothing reads. A `catch` that logs, reports, rethrows, or returns a fallback is not empty, and the rules below do not apply to it. The rules cover every `try`/`catch` statement in first-party code, including tests. A lint rule or checker can enforce the form; it checks the form, and review checks that the name and the reason are true.
+
+**The `try` holds one statement.** One statement means one syntactic statement, such as one call or one assignment, however many lines it spans; it does not mean one line. With several statements, the reason covers one expected failure while the clause also discards the others, including defects such as a `TypeError`, and a failure in an early statement skips the later ones while the caller sees success:
+
+```ts
+// Rejected: three statements in one try.
+try {
+  await unlink(tempFile)
+  registry.delete(id)
+  emit('removed', id)
+} catch (_cleanupFailed) {
+  // A leftover temporary file holds no state anything reads.
+}
+
+// Accepted: only the unlink failure is discarded.
+try {
+  await unlink(tempFile)
+} catch (_cleanupFailed) {
+  // A leftover temporary file holds no state anything reads.
+}
+registry.delete(id)
+emit('removed', id)
+```
+
+When several statements each tolerate a failure, give each its own `try` and reason. A syntactic count treats one block or one compound statement, such as one `if`, as one statement; review rejects such a `try` when it contains several operations.
+
+**The binding names the expected failure.** Write `catch (_cleanupFailed)`, not `catch {}` or `catch (_)`. Where lint requires an unused binding to start with `_`, keep the prefix; a bare `_` names nothing.
+
+**A comment states why discarding the failure is safe.** Put it in the `catch` block or after the clause's closing `}` on the same line. A comment inside the `try` block or above `try` does not count. `// ignore` and `// expected` restate the empty block; say which failure is expected and why the state stays valid.
+
+**Accept only some failures by testing them.** When only some failures are safe, such as a missing file while a permission error must still surface, write a non-empty `catch` that tests `code` or `name` and rethrows the rest; the empty-catch rules do not apply to such a clause.
+
+```ts
+try {
+  await unlink(tempFile)
+} catch (error) {
+  if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+}
+```
 
 ## Localized, actionable, visible reports
 

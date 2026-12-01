@@ -2,9 +2,9 @@
   "lockVersion": 1,
   "kit": {
     "repository": "https://github.com/zehuichan/vibe-harness",
-    "version": "0.2.0",
-    "ref": "v0.2.0",
-    "commit": "488ec3871aa8a6027beb02ea5e7dddc6b2aa7475"
+    "version": "0.3.0",
+    "ref": "v0.3.0",
+    "commit": "8c0f04bd6fdf4904617263d95f4445f516107466"
   },
   "variables": {
     "PROJECT_NAME": "workbench"
@@ -13,6 +13,7 @@
     "agent-experience",
     "agent-notes",
     "code-review",
+    "code-style",
     "docs-standard",
     "error-handling",
     "find-simplifications",
@@ -57,7 +58,11 @@
     },
     ".agents/skills/code-review/SKILL.md": {
       "source": "skills/code-review/SKILL.md",
-      "upstream": "b03050fd38f71698f9809c9f3b7fa5584ffb55eb3a1a200c91eeb858299ee367"
+      "upstream": "ceb59687a90276f8b438d53cda322787684b8447e1e9541cf97a0147233a0fd9"
+    },
+    ".agents/skills/code-style/SKILL.md": {
+      "source": "skills/code-style/SKILL.md",
+      "upstream": "a000e70ad664c0e65ff026b456e6c1ae937782c2958b7b91f4218630223281f4"
     },
     ".agents/skills/docs-standard/references/page-structure.md": {
       "source": "skills/docs-standard/references/page-structure.md",
@@ -77,7 +82,7 @@
     },
     ".agents/skills/error-handling/SKILL.md": {
       "source": "skills/error-handling/SKILL.md",
-      "upstream": "729dab92a0ed0bf7279f50075bbd998b40d29631d27c2a650f6ba972e2143a4a"
+      "upstream": "7ff421e5ffb4685324b6ae2e273cfe37e13d514dcc0f8ddac170165fd5cd4fdf"
     },
     ".agents/skills/find-simplifications/references/patterns.md": {
       "source": "skills/find-simplifications/references/patterns.md",
@@ -153,11 +158,11 @@
     },
     ".agents/skills/ui-ux-review/references/icons.md": {
       "source": "skills/ui-ux-review/references/icons.md",
-      "upstream": "f5c7a6d2ba697b1e9f39631d771626a5fa203be2efe6a303dc48c5441cc3be2e"
+      "upstream": "aba9504dc843cbf19a9f9629b4ee513dd9ba425837f99ef658c1c28a1bbba5e5"
     },
     ".agents/skills/ui-ux-review/references/review-cases.md": {
       "source": "skills/ui-ux-review/references/review-cases.md",
-      "upstream": "5d28ed779332e144494335339160914b46b50988c9f306e8f5998820f0fd5804"
+      "upstream": "3649aeaa11ad4dad9acf065c73d1484b55caa2ea0cd2c573d54c213ffbcc2de0"
     },
     ".agents/skills/ui-ux-review/references/review-workflow.md": {
       "source": "skills/ui-ux-review/references/review-workflow.md",
@@ -189,11 +194,11 @@
     },
     "docs/defensive-patterns/general.md": {
       "source": "templates/defensive-patterns/general.md",
-      "upstream": "897a27d1dd4d3f00187ad77026b40ce11e25c04d6e51bd6986d093c21d7faf34"
+      "upstream": "c214fc71df58ad4b074e387d5ecdb46226159ca9c9c86d710ed8384c56e09d58"
     },
     "docs/defensive-patterns/README.md": {
       "source": "templates/defensive-patterns/README.md",
-      "upstream": "d8c9d5737ceec0ab8dc715a3958d520e3c8b3fc5f2c37620d39bd609a6ed2e81"
+      "upstream": "30f95e9b470f62cf79ab2165700c65c93855f76831d5b365f1a6189e16a5f71c"
     }
   },
   "blocks": {
@@ -203,7 +208,7 @@
     },
     "AGENTS.md": {
       "source": "templates/AGENTS.md.tmpl",
-      "upstream": "2f3c64dd9a865cbdcbec47865a9587375a95c150a11e90e1afb778b9c471a74e"
+      "upstream": "86081ca060050285fb3101120d47e41e65e369c24dc4b0caf510b919e94d0cd1"
     }
   },
   "seeds": {
