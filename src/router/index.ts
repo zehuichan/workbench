@@ -6,6 +6,7 @@ import QrconnectCallback from '@/views/composables/qrconnect-callback.vue';
 import UseAutoSaveDemo from '@/views/composables/use-auto-save-demo.vue';
 import UseEmitEffectDemo from '@/views/composables/use-emit-effect-demo.vue';
 import UseFormDraftDemo from '@/views/composables/use-form-draft-demo.vue';
+import UseMobileViewportDemo from '@/views/composables/use-mobile-viewport-demo.vue';
 import UseOauth2Demo from '@/views/composables/use-oauth2-demo.vue';
 import UseQrconnectDemo from '@/views/composables/use-qrconnect-demo.vue';
 import UseSaveHotkeyDemo from '@/views/composables/use-save-hotkey-demo.vue';
@@ -224,6 +225,12 @@ export const router = createRouter({
           name: 'composables-use-wecom',
           component: UseWecomDemo,
           meta: { title: 'use-wecom', group: 'WeChat', order: 4 },
+        },
+        {
+          path: 'composables/use-mobile-viewport',
+          name: 'composables-use-mobile-viewport',
+          component: UseMobileViewportDemo,
+          meta: { title: 'use-mobile-viewport', group: 'Mobile', order: 0 },
         },
       ],
     },

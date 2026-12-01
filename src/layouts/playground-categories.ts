@@ -18,7 +18,7 @@ export interface PlaygroundCategory {
 /** Header categories in display order. An empty `groups` renders a disabled tab. */
 export const PLAYGROUND_CATEGORIES: readonly PlaygroundCategory[] = [
   { key: 'components', groups: ['PlusTable', 'PlusDialog', 'Filters'] },
-  { key: 'composables', groups: ['Form', 'Auth', 'WeChat'] },
+  { key: 'composables', groups: ['Form', 'Auth', 'WeChat', 'Mobile'] },
   { key: 'scene', groups: ['总览', '销售', '采购', '财务'] },
   { key: 'packages', groups: [] },
 ];

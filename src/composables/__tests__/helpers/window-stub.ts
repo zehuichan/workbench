@@ -4,6 +4,8 @@ export interface WindowStubOverrides {
   /** `href` assignments are captured instead of navigating. */
   location?: Partial<Location>;
   navigator?: Partial<Navigator>;
+  /** happy-dom has no visual viewport; `null` models an unsupported browser. */
+  visualViewport?: null | VisualViewport;
   wx?: WeixinJsSdk;
 }
 

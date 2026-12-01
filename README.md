@@ -91,6 +91,10 @@ pnpm dev
 
 扫码回调页：`/auth/wechat`（不挂 Playground 壳）。
 
+### Mobile Composables
+
+- `/composables/use-mobile-viewport`
+
 ## 常用脚本
 
 | 命令                | 说明                           |
@@ -151,6 +155,9 @@ useSaveHotkey(saveNow);
 | `useQrconnect` | `(options?)` → `{ code, authorize }` | 开放平台扫码登录 |
 | `useWechat` | `(options?)` → `{ ready, wx }` | 微信 JSSDK |
 | `useWecom` | `(options?)` → `{ ready, ww }` | 企微 JSSDK |
+| `useIsMobile` | `(options?)` → `ComputedRef<boolean>` | 视口窄于 768px |
+| `usePreventPageScroll` | `(options?)` | 阻止移动端整页滚动，保留内部滚动区与双指缩放 |
+| `useMobileViewport` | `(target, options?)` → `{ height, top }` | 软键盘弹出时外框跟随视觉视口 |
 
 浏览器全局与 AppId / 开关通过 `options` 注入（`window`、`appId`、`enabled`、`mode` 等），`import.meta.env` 只作默认值。hash 路由读回调 `code` 时传 `mode: 'hash'`。
 
